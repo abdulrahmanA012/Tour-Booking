@@ -2,6 +2,10 @@ namespace Tour_Booking
 {
     public partial class loginform : Form
     {
+        public static string Username1 { get; set; }
+        public static string Password1 { get; set; }
+
+
         public loginform()
         {
             InitializeComponent();
@@ -45,7 +49,7 @@ namespace Tour_Booking
             {
                 MessageBox.Show("Please enter your username.");
                 txtusername.Focus();
-                return; 
+                return;
             }
             else if (txtpassword.Text == "")
             {
@@ -56,6 +60,16 @@ namespace Tour_Booking
             mainform m = new mainform();
             m.Show();
             this.Hide();
+        }
+
+        private void txtusername_TextChanged(object sender, EventArgs e)
+        {
+            Username1 = txtusername.Text;
+        }
+
+        private void txtpassword_TextChanged(object sender, EventArgs e)
+        {
+            Password1 = txtpassword.Text;
         }
     }
 }

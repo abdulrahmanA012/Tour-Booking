@@ -12,7 +12,11 @@ namespace Tour_Booking
 {
     public partial class mainform : Form
     {
+        public string Username { get; set; }
+        public string Password { get; set; }
         
+        
+
         public mainform()
         {
             InitializeComponent();
@@ -46,9 +50,17 @@ namespace Tour_Booking
 
         private void btntripmanagement_Click(object sender, EventArgs e)
         {
-            addprogram a = new addprogram();
-            a.Show();
-            this.Hide();
+            
+            if (loginform.Username1 == "admin"&& loginform.Password1 == "admin123")
+            {
+                addprogram a = new addprogram();
+                a.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("You do not have permission to access this feature.");
+            }
         }
     }
 }

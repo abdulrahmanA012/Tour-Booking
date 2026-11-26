@@ -274,6 +274,7 @@
             txtusername.PlaceholderText = "Enter UserName";
             txtusername.Size = new Size(199, 27);
             txtusername.TabIndex = 17;
+            txtusername.TextChanged += txtusername_TextChanged;
             // 
             // txtpassword
             // 
@@ -283,6 +284,7 @@
             txtpassword.PlaceholderText = "************";
             txtpassword.Size = new Size(199, 27);
             txtpassword.TabIndex = 16;
+            txtpassword.TextChanged += txtpassword_TextChanged;
             // 
             // lblpassword
             // 

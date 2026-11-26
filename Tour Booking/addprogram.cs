@@ -34,6 +34,8 @@ namespace Tour_Booking
             nudDuration.Value = 0;
             nudMaxParticipants.Value = 1;
             txtName.Focus();
+            pbTour.Image = null;
+            imagePath = "";
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -52,5 +54,28 @@ namespace Tour_Booking
 
             MessageBox.Show("Program added");
         }
+
+        private string imagePath = "";
+        private void btnBrowse_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlg = new OpenFileDialog();
+            dlg.Title = "Select tour image";
+            dlg.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    pbTour.Image = Image.FromFile(dlg.FileName);
+                    pbTour.SizeMode = PictureBoxSizeMode.Zoom;
+                    imagePath = dlg.FileName;
+                }
+                catch
+                {
+                    MessageBox.Show("Select a valid image file.");
+                }
+            }
+        }
     }
+    
 }

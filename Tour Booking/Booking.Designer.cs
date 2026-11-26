@@ -53,7 +53,6 @@
             rdoCash = new RadioButton();
             rdoCard = new RadioButton();
             btnAddBooking = new Button();
-            btnCancelBooking = new Button();
             btnClearBooking = new Button();
             btnBackBookings = new Button();
             grpCustomer.SuspendLayout();
@@ -314,20 +313,9 @@
             btnAddBooking.UseVisualStyleBackColor = true;
             btnAddBooking.Click += btnAddBooking_Click;
             // 
-            // btnCancelBooking
-            // 
-            btnCancelBooking.Location = new Point(170, 625);
-            btnCancelBooking.Margin = new Padding(3, 4, 3, 4);
-            btnCancelBooking.Name = "btnCancelBooking";
-            btnCancelBooking.Size = new Size(149, 42);
-            btnCancelBooking.TabIndex = 26;
-            btnCancelBooking.Text = "Cancel Booking";
-            btnCancelBooking.UseVisualStyleBackColor = true;
-            btnCancelBooking.Click += btnCancelBooking_Click;
-            // 
             // btnClearBooking
             // 
-            btnClearBooking.Location = new Point(325, 625);
+            btnClearBooking.Location = new Point(188, 625);
             btnClearBooking.Margin = new Padding(3, 4, 3, 4);
             btnClearBooking.Name = "btnClearBooking";
             btnClearBooking.Size = new Size(114, 42);
@@ -359,7 +347,6 @@
             Controls.Add(grpBookingDetails);
             Controls.Add(grpPayment);
             Controls.Add(btnAddBooking);
-            Controls.Add(btnCancelBooking);
             Controls.Add(btnClearBooking);
             Controls.Add(btnBackBookings);
             DoubleBuffered = true;
@@ -406,7 +393,6 @@
         private RadioButton rdoCash;
         private RadioButton rdoCard;
         private Button btnAddBooking;
-        private Button btnCancelBooking;
         private Button btnClearBooking;
         private Button btnBackBookings;
     }

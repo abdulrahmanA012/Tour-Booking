@@ -175,6 +175,7 @@
             btnBrowse.TabIndex = 22;
             btnBrowse.Text = "Browse image";
             btnBrowse.UseVisualStyleBackColor = false;
+            btnBrowse.Click += btnBrowse_Click;
             // 
             // lblDescription
             // 
