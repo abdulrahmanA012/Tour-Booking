@@ -203,7 +203,7 @@
             cmbCountry.Font = new Font("Segoe UI", 10F);
             cmbCountry.FormattingEnabled = true;
             cmbCountry.Items.AddRange(new object[] { "Egypt", "Romania", "United States", "United Kingdom", "Germany", "France" });
-            cmbCountry.Location = new Point(345, 271);
+            cmbCountry.Location = new Point(345, 269);
             cmbCountry.Margin = new Padding(3, 4, 3, 4);
             cmbCountry.Name = "cmbCountry";
             cmbCountry.Size = new Size(174, 31);
@@ -257,11 +257,11 @@
             txtExpiry.ForeColor = Color.Gray;
             txtExpiry.Location = new Point(25, 437);
             txtExpiry.Margin = new Padding(3, 4, 3, 4);
-            txtExpiry.MaxLength = 80;
+            txtExpiry.MaxLength = 7;
             txtExpiry.Name = "txtExpiry";
-            txtExpiry.PlaceholderText = "MM / YY";
             txtExpiry.Size = new Size(228, 32);
             txtExpiry.TabIndex = 9;
+            txtExpiry.Text = "MM / YY";
             // 
             // lblCVV
             // 
@@ -302,7 +302,6 @@
             txtCardTitle.Location = new Point(25, 501);
             txtCardTitle.Margin = new Padding(3, 4, 3, 4);
             txtCardTitle.Name = "txtCardTitle";
-            txtCardTitle.PlaceholderText = "e.g. My Cashback Card";
             txtCardTitle.Size = new Size(495, 30);
             txtCardTitle.TabIndex = 5;
             txtCardTitle.Text = "e.g. My Cashback Card";
@@ -399,7 +398,6 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Payment ";
             FormClosed += payment_FormClosed;
-            Load += payment_Load;
             ResumeLayout(false);
             PerformLayout();
 
