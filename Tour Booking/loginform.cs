@@ -1,3 +1,6 @@
+using Microsoft.Data.SqlClient;
+using System.Data;
+
 namespace Tour_Booking
 {
     public partial class loginform : Form
@@ -31,11 +34,58 @@ namespace Tour_Booking
 
         private void btnsignup_Click(object sender, EventArgs e)
         {
+          
+            if (string.IsNullOrWhiteSpace(txtfristname.Text) ||
+                string.IsNullOrWhiteSpace(txtlastname.Text) ||
+                string.IsNullOrWhiteSpace(txtemale.Text) ||
+                string.IsNullOrWhiteSpace(txtsignuppassword.Text))
+            { MessageBox.Show("Fill name, email and password."); return; }
+
+            int? age = null;
+            if (!string.IsNullOrWhiteSpace(txtage.Text))
+            {
+                if (!int.TryParse(txtage.Text, out int a) || a < 10 || a > 120)
+                { MessageBox.Show("Age must be between 10 and 120."); return; }
+                age = a;
+            }
+
+            string sql = @"INSERT INTO Users (FirstName, LastName, Username, Email, PasswordHash, Phone, Age)
+                         VALUES (@First, @Last, @Email, @Email, @Hash, @Phone, @Age)";
+
+            try
+            {
+                using SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                using SqlCommand cmd = new SqlCommand(sql, con);
+                cmd.Parameters.Add("@First", SqlDbType.NVarChar, 50).Value = txtfristname.Text.Trim();
+                cmd.Parameters.Add("@Last", SqlDbType.NVarChar, 50).Value = txtlastname.Text.Trim();
+                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = txtemale.Text.Trim();
+                cmd.Parameters.Add("@Hash", SqlDbType.NVarChar, 256).Value = txtpassword.Text.Trim();
+                cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 20).Value =
+                    string.IsNullOrWhiteSpace(txtphonenumber.Text) ? DBNull.Value : (object)txtphonenumber.Text.Trim();
+                cmd.Parameters.Add("@Age", SqlDbType.Int).Value = (object?)age ?? DBNull.Value;
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("Account created. You can sign in now.");
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            {
+                MessageBox.Show("This email is already registered.");
+                return;
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error:\n" + ex.Message);
+                return;
+            }
+
+            
             grbsignup.Visible = false;
             grbsignin.Visible = true;
             btnopengroupboxsignin.BackColor = Color.Blue;
             btnopengroupboxsignup.BackColor = Color.White;
         }
+        
 
         private void btnsignin_Click(object sender, EventArgs e)
         {
@@ -60,6 +110,33 @@ namespace Tour_Booking
             mainform m = new mainform();
             m.Show();
             this.Hide();
+            string sql = "SELECT UserID, Role FROM Users WHERE Username = @U AND PasswordHash = @H";
+
+            try
+            {
+                using SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                using SqlCommand cmd = new SqlCommand(sql, con);
+                cmd.Parameters.Add("@U", SqlDbType.NVarChar, 50).Value = txtusername.Text.Trim();
+                cmd.Parameters.Add("@H", SqlDbType.NVarChar, 256).Value =txtpassword.Text.Trim();  
+
+
+                con.Open();
+                using SqlDataReader reader = cmd.ExecuteReader();
+                if (!reader.Read())
+                {
+                    MessageBox.Show("Wrong username or password.");
+                    return;
+                }
+                Session.CurrentUserID = reader.GetInt32(0);
+                Session.CurrentRole = reader.GetString(1);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error:\n" + ex.Message);
+                return;
+            }
+
+           
         }
 
         private void txtusername_TextChanged(object sender, EventArgs e)
