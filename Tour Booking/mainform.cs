@@ -14,8 +14,8 @@ namespace Tour_Booking
     {
         public string Username { get; set; }
         public string Password { get; set; }
-        
-        
+
+
 
         public mainform()
         {
@@ -50,17 +50,9 @@ namespace Tour_Booking
 
         private void btntripmanagement_Click(object sender, EventArgs e)
         {
-            
-            if (loginform.Username1 == "admin"&& loginform.Password1 == "admin123")
-            {
-                addprogram a = new addprogram();
-                a.Show();
-                this.Hide();
-            }
-            else
-            {
-                MessageBox.Show("You do not have permission to access this feature.");
-            }
+            addprogram ap = new addprogram();
+            ap.Show();
+            this.Hide();
         }
     }
 }

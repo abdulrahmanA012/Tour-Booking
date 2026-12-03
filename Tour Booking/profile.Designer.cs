@@ -125,6 +125,7 @@
             // 
             txtprofileemail.Location = new Point(368, 167);
             txtprofileemail.Name = "txtprofileemail";
+            txtprofileemail.ReadOnly = true;
             txtprofileemail.Size = new Size(290, 27);
             txtprofileemail.TabIndex = 6;
             // 
@@ -160,6 +161,7 @@
             btnupdate.TabIndex = 2;
             btnupdate.Text = "Update";
             btnupdate.UseVisualStyleBackColor = true;
+            btnupdate.Click += btnupdate_Click;
             // 
             // lblusername
             // 
@@ -193,6 +195,7 @@
             Name = "profile";
             Text = "Profile";
             FormClosed += profile_FormClosed;
+            Load += profile_Load;
             ResumeLayout(false);
             PerformLayout();
         }

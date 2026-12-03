@@ -40,7 +40,7 @@
             SOURCE_PLACE = new DataGridViewTextBoxColumn();
             DEC_PLACE = new DataGridViewTextBoxColumn();
             LUNCH_TIME = new DataGridViewTextBoxColumn();
-            NUM_OF_STATE = new DataGridViewTextBoxColumn();
+            NUM_OF_SEATS = new DataGridViewTextBoxColumn();
             PRICE = new DataGridViewTextBoxColumn();
             btnback = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvsearch).BeginInit();
@@ -77,6 +77,7 @@
             // 
             // comboBox1
             // 
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.Location = new Point(600, 64);
             comboBox1.Name = "comboBox1";
@@ -85,6 +86,7 @@
             // 
             // comboBox2
             // 
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.FormattingEnabled = true;
             comboBox2.Location = new Point(600, 113);
             comboBox2.Name = "comboBox2";
@@ -104,7 +106,7 @@
             // 
             dgvsearch.BackgroundColor = Color.White;
             dgvsearch.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvsearch.Columns.AddRange(new DataGridViewColumn[] { FLGHT_NUM, SOURCE_PLACE, DEC_PLACE, LUNCH_TIME, NUM_OF_STATE, PRICE });
+            dgvsearch.Columns.AddRange(new DataGridViewColumn[] { FLGHT_NUM, SOURCE_PLACE, DEC_PLACE, LUNCH_TIME, NUM_OF_SEATS, PRICE });
             dgvsearch.Location = new Point(0, 0);
             dgvsearch.Name = "dgvsearch";
             dgvsearch.RowHeadersWidth = 51;
@@ -140,12 +142,12 @@
             LUNCH_TIME.Name = "LUNCH_TIME";
             LUNCH_TIME.Width = 125;
             // 
-            // NUM_OF_STATE
+            // NUM_OF_SEATS
             // 
-            NUM_OF_STATE.HeaderText = "NUM_OF_STATE";
-            NUM_OF_STATE.MinimumWidth = 6;
-            NUM_OF_STATE.Name = "NUM_OF_STATE";
-            NUM_OF_STATE.Width = 125;
+            NUM_OF_SEATS.HeaderText = "NUM_OF_SEATS";
+            NUM_OF_SEATS.MinimumWidth = 6;
+            NUM_OF_SEATS.Name = "NUM_OF_SEATS";
+            NUM_OF_SEATS.Width = 125;
             // 
             // PRICE
             // 
@@ -166,8 +168,7 @@
             btnback.UseVisualStyleBackColor = false;
             btnback.Visible = false;
             btnback.Click += btnback_Click;
-            //
-
+            // 
             // search
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -186,6 +187,7 @@
             Name = "search";
             Text = "Search";
             FormClosed += search_FormClosed;
+            Load += search_Load;
             ((System.ComponentModel.ISupportInitialize)dgvsearch).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -199,12 +201,12 @@
         private ComboBox comboBox2;
         private Button btnclear;
         private DataGridView dgvsearch;
+        private Button btnback;
         private DataGridViewTextBoxColumn FLGHT_NUM;
         private DataGridViewTextBoxColumn SOURCE_PLACE;
         private DataGridViewTextBoxColumn DEC_PLACE;
         private DataGridViewTextBoxColumn LUNCH_TIME;
-        private DataGridViewTextBoxColumn NUM_OF_STATE;
+        private DataGridViewTextBoxColumn NUM_OF_SEATS;
         private DataGridViewTextBoxColumn PRICE;
-        private Button btnback;
     }
 }

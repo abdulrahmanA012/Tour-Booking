@@ -30,8 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(booking));
             grpCustomer = new GroupBox();
-            lblBookingID = new Label();
-            txtBookingID = new TextBox();
             lblCustomerName = new Label();
             txtCustomerName = new TextBox();
             lblPhone = new Label();
@@ -41,14 +39,10 @@
             grpBookingDetails = new GroupBox();
             lblSelectTour = new Label();
             cmbTour = new ComboBox();
-            lblSchedule = new Label();
-            cmbSchedule = new ComboBox();
             lblTravelers = new Label();
             numTravelers = new NumericUpDown();
             lblTotal = new Label();
             txtTotalPrice = new TextBox();
-            lblStatus = new Label();
-            cmbStatus = new ComboBox();
             grpPayment = new GroupBox();
             rdoCash = new RadioButton();
             rdoCard = new RadioButton();
@@ -63,8 +57,6 @@
             // 
             // grpCustomer
             // 
-            grpCustomer.Controls.Add(lblBookingID);
-            grpCustomer.Controls.Add(txtBookingID);
             grpCustomer.Controls.Add(lblCustomerName);
             grpCustomer.Controls.Add(txtCustomerName);
             grpCustomer.Controls.Add(lblPhone);
@@ -80,27 +72,10 @@
             grpCustomer.TabStop = false;
             grpCustomer.Text = "Customer Information";
             // 
-            // lblBookingID
-            // 
-            lblBookingID.AutoSize = true;
-            lblBookingID.Location = new Point(17, 38);
-            lblBookingID.Name = "lblBookingID";
-            lblBookingID.Size = new Size(86, 20);
-            lblBookingID.TabIndex = 1;
-            lblBookingID.Text = "Booking ID:";
-            // 
-            // txtBookingID
-            // 
-            txtBookingID.Location = new Point(154, 38);
-            txtBookingID.Margin = new Padding(3, 4, 3, 4);
-            txtBookingID.Name = "txtBookingID";
-            txtBookingID.Size = new Size(228, 27);
-            txtBookingID.TabIndex = 2;
-            // 
             // lblCustomerName
             // 
             lblCustomerName.AutoSize = true;
-            lblCustomerName.Location = new Point(503, 42);
+            lblCustomerName.Location = new Point(17, 45);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(119, 20);
             lblCustomerName.TabIndex = 3;
@@ -108,10 +83,11 @@
             // 
             // txtCustomerName
             // 
-            txtCustomerName.Location = new Point(640, 38);
+            txtCustomerName.Location = new Point(142, 45);
             txtCustomerName.Margin = new Padding(3, 4, 3, 4);
             txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Size = new Size(319, 27);
+            txtCustomerName.ReadOnly = true;
+            txtCustomerName.Size = new Size(240, 27);
             txtCustomerName.TabIndex = 4;
             // 
             // lblPhone
@@ -128,6 +104,7 @@
             txtPhone.Location = new Point(154, 86);
             txtPhone.Margin = new Padding(3, 4, 3, 4);
             txtPhone.Name = "txtPhone";
+            txtPhone.ReadOnly = true;
             txtPhone.Size = new Size(228, 27);
             txtPhone.TabIndex = 6;
             // 
@@ -145,6 +122,7 @@
             txtEmail.Location = new Point(640, 86);
             txtEmail.Margin = new Padding(3, 4, 3, 4);
             txtEmail.Name = "txtEmail";
+            txtEmail.ReadOnly = true;
             txtEmail.Size = new Size(319, 27);
             txtEmail.TabIndex = 8;
             // 
@@ -152,19 +130,15 @@
             // 
             grpBookingDetails.Controls.Add(lblSelectTour);
             grpBookingDetails.Controls.Add(cmbTour);
-            grpBookingDetails.Controls.Add(lblSchedule);
-            grpBookingDetails.Controls.Add(cmbSchedule);
             grpBookingDetails.Controls.Add(lblTravelers);
             grpBookingDetails.Controls.Add(numTravelers);
             grpBookingDetails.Controls.Add(lblTotal);
             grpBookingDetails.Controls.Add(txtTotalPrice);
-            grpBookingDetails.Controls.Add(lblStatus);
-            grpBookingDetails.Controls.Add(cmbStatus);
             grpBookingDetails.Location = new Point(23, 208);
             grpBookingDetails.Margin = new Padding(3, 4, 3, 4);
             grpBookingDetails.Name = "grpBookingDetails";
             grpBookingDetails.Padding = new Padding(3, 4, 3, 4);
-            grpBookingDetails.Size = new Size(983, 194);
+            grpBookingDetails.Size = new Size(983, 159);
             grpBookingDetails.TabIndex = 9;
             grpBookingDetails.TabStop = false;
             grpBookingDetails.Text = "Booking Details";
@@ -172,11 +146,11 @@
             // lblSelectTour
             // 
             lblSelectTour.AutoSize = true;
-            lblSelectTour.Location = new Point(17, 42);
+            lblSelectTour.Location = new Point(6, 46);
             lblSelectTour.Name = "lblSelectTour";
-            lblSelectTour.Size = new Size(85, 20);
+            lblSelectTour.Size = new Size(107, 20);
             lblSelectTour.TabIndex = 10;
-            lblSelectTour.Text = "Select Tour:";
+            lblSelectTour.Text = "Flight Number:";
             // 
             // cmbTour
             // 
@@ -188,26 +162,7 @@
             cmbTour.Name = "cmbTour";
             cmbTour.Size = new Size(319, 28);
             cmbTour.TabIndex = 11;
-            // 
-            // lblSchedule
-            // 
-            lblSchedule.AutoSize = true;
-            lblSchedule.Location = new Point(503, 42);
-            lblSchedule.Name = "lblSchedule";
-            lblSchedule.Size = new Size(88, 20);
-            lblSchedule.TabIndex = 12;
-            lblSchedule.Text = "Select Date:";
-            // 
-            // cmbSchedule
-            // 
-            cmbSchedule.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSchedule.FormattingEnabled = true;
-            cmbSchedule.Items.AddRange(new object[] { "5/11/2026", "20/12/2026" });
-            cmbSchedule.Location = new Point(640, 38);
-            cmbSchedule.Margin = new Padding(3, 4, 3, 4);
-            cmbSchedule.Name = "cmbSchedule";
-            cmbSchedule.Size = new Size(319, 28);
-            cmbSchedule.TabIndex = 13;
+            cmbTour.SelectedIndexChanged += cmbTour_SelectedIndexChanged;
             // 
             // lblTravelers
             // 
@@ -228,6 +183,7 @@
             numTravelers.Size = new Size(114, 27);
             numTravelers.TabIndex = 15;
             numTravelers.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            numTravelers.ValueChanged += numTravelers_ValueChanged;
             // 
             // lblTotal
             // 
@@ -247,31 +203,11 @@
             txtTotalPrice.Size = new Size(228, 27);
             txtTotalPrice.TabIndex = 17;
             // 
-            // lblStatus
-            // 
-            lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(17, 141);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(52, 20);
-            lblStatus.TabIndex = 18;
-            lblStatus.Text = "Status:";
-            // 
-            // cmbStatus
-            // 
-            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbStatus.FormattingEnabled = true;
-            cmbStatus.Items.AddRange(new object[] { "Pending", "Confirmed", "Cancelled" });
-            cmbStatus.Location = new Point(154, 136);
-            cmbStatus.Margin = new Padding(3, 4, 3, 4);
-            cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(228, 28);
-            cmbStatus.TabIndex = 19;
-            // 
             // grpPayment
             // 
             grpPayment.Controls.Add(rdoCash);
             grpPayment.Controls.Add(rdoCard);
-            grpPayment.Location = new Point(23, 456);
+            grpPayment.Location = new Point(23, 413);
             grpPayment.Margin = new Padding(3, 4, 3, 4);
             grpPayment.Name = "grpPayment";
             grpPayment.Padding = new Padding(3, 4, 3, 4);
@@ -304,7 +240,7 @@
             // 
             // btnAddBooking
             // 
-            btnAddBooking.Location = new Point(38, 625);
+            btnAddBooking.Location = new Point(25, 584);
             btnAddBooking.Margin = new Padding(3, 4, 3, 4);
             btnAddBooking.Name = "btnAddBooking";
             btnAddBooking.Size = new Size(126, 42);
@@ -315,7 +251,7 @@
             // 
             // btnClearBooking
             // 
-            btnClearBooking.Location = new Point(188, 625);
+            btnClearBooking.Location = new Point(177, 584);
             btnClearBooking.Margin = new Padding(3, 4, 3, 4);
             btnClearBooking.Name = "btnClearBooking";
             btnClearBooking.Size = new Size(114, 42);
@@ -327,7 +263,7 @@
             // btnBackBookings
             // 
             btnBackBookings.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnBackBookings.Location = new Point(870, 610);
+            btnBackBookings.Location = new Point(841, 584);
             btnBackBookings.Margin = new Padding(3, 4, 3, 4);
             btnBackBookings.Name = "btnBackBookings";
             btnBackBookings.Size = new Size(114, 42);
@@ -342,7 +278,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1008, 676);
+            ClientSize = new Size(1003, 647);
             Controls.Add(grpCustomer);
             Controls.Add(grpBookingDetails);
             Controls.Add(grpPayment);
@@ -357,6 +293,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Booking";
             FormClosed += booking_FormClosed;
+            Load += booking_Load;
             grpCustomer.ResumeLayout(false);
             grpCustomer.PerformLayout();
             grpBookingDetails.ResumeLayout(false);
@@ -370,8 +307,6 @@
         #endregion
 
         private GroupBox grpCustomer;
-        private Label lblBookingID;
-        private TextBox txtBookingID;
         private Label lblCustomerName;
         private TextBox txtCustomerName;
         private Label lblPhone;
@@ -381,14 +316,10 @@
         private GroupBox grpBookingDetails;
         private Label lblSelectTour;
         private ComboBox cmbTour;
-        private Label lblSchedule;
-        private ComboBox cmbSchedule;
         private Label lblTravelers;
         private NumericUpDown numTravelers;
         private Label lblTotal;
         private TextBox txtTotalPrice;
-        private Label lblStatus;
-        private ComboBox cmbStatus;
         private GroupBox grpPayment;
         private RadioButton rdoCash;
         private RadioButton rdoCard;

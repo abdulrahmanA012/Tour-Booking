@@ -49,7 +49,7 @@
             btnsignup = new Button();
             grbsignin = new GroupBox();
             lblusername = new Label();
-            txtusername = new TextBox();
+            txtsigninemail = new TextBox();
             txtpassword = new TextBox();
             lblpassword = new Label();
             btnsignin = new Button();
@@ -246,7 +246,7 @@
             grbsignin.BackgroundImage = (Image)resources.GetObject("grbsignin.BackgroundImage");
             grbsignin.BackgroundImageLayout = ImageLayout.Stretch;
             grbsignin.Controls.Add(lblusername);
-            grbsignin.Controls.Add(txtusername);
+            grbsignin.Controls.Add(txtsigninemail);
             grbsignin.Controls.Add(txtpassword);
             grbsignin.Controls.Add(lblpassword);
             grbsignin.Controls.Add(btnsignin);
@@ -261,20 +261,20 @@
             // 
             lblusername.AutoSize = true;
             lblusername.BackColor = Color.Gray;
-            lblusername.Location = new Point(24, 170);
+            lblusername.Location = new Point(39, 174);
             lblusername.Name = "lblusername";
-            lblusername.Size = new Size(78, 20);
+            lblusername.Size = new Size(46, 20);
             lblusername.TabIndex = 18;
-            lblusername.Text = "UserName";
+            lblusername.Text = "Email";
             // 
-            // txtusername
+            // txtsigninemail
             // 
-            txtusername.Location = new Point(107, 167);
-            txtusername.Name = "txtusername";
-            txtusername.PlaceholderText = "Enter UserName";
-            txtusername.Size = new Size(199, 27);
-            txtusername.TabIndex = 17;
-            txtusername.TextChanged += txtusername_TextChanged;
+            txtsigninemail.Location = new Point(107, 167);
+            txtsigninemail.Name = "txtsigninemail";
+            txtsigninemail.PlaceholderText = "Enter Your Email";
+            txtsigninemail.Size = new Size(199, 27);
+            txtsigninemail.TabIndex = 17;
+            txtsigninemail.TextChanged += txtusername_TextChanged;
             // 
             // txtpassword
             // 
@@ -350,7 +350,7 @@
         private Label lblsigninpassword;
         private GroupBox grbsignin;
         private Label lblusername;
-        private TextBox txtusername;
+        private TextBox txtsigninemail;
         private TextBox txtpassword;
         private Label lblpassword;
         private Button btnsignin;

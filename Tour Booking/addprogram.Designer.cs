@@ -31,36 +31,25 @@
             pnlHeader = new Panel();
             lblTitle = new Label();
             grpAdd = new GroupBox();
-            txtDescription = new TextBox();
-            lblDestination = new TextBox();
-            lblImage = new Label();
-            pbTour = new PictureBox();
-            btnBrowse = new Button();
-            lblDescription = new Label();
+            txtaddto = new TextBox();
+            lbladdfrom = new TextBox();
             lblStart = new Label();
             dtpStart = new DateTimePicker();
             lblEnd = new Label();
             dtpEnd = new DateTimePicker();
-            lblDuration = new Label();
-            nudDuration = new NumericUpDown();
-            lblMax = new Label();
-            nudMaxParticipants = new NumericUpDown();
-            lbldetination = new Label();
-            lblName = new Label();
-            txtName = new TextBox();
-            lblCategory = new Label();
-            cmbCategory = new ComboBox();
-            lblRating = new Label();
-            txtRating = new TextBox();
-            lblNotes = new Label();
-            txtNotes = new TextBox();
+            lblnumberofseats = new Label();
+            nudnumofseats = new NumericUpDown();
+            lblform = new Label();
+            lblprogramnumber = new Label();
+            txtprogramName = new TextBox();
+            lblto = new Label();
+            lblprice = new Label();
+            txtaddprice = new TextBox();
             btnAdd = new Button();
             btnClear = new Button();
             pnlHeader.SuspendLayout();
             grpAdd.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbTour).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudMaxParticipants).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudnumofseats).BeginInit();
             SuspendLayout();
             // 
             // pnlHeader
@@ -88,29 +77,20 @@
             // grpAdd
             // 
             grpAdd.BackColor = Color.White;
-            grpAdd.Controls.Add(txtDescription);
-            grpAdd.Controls.Add(lblDestination);
-            grpAdd.Controls.Add(lblImage);
-            grpAdd.Controls.Add(pbTour);
-            grpAdd.Controls.Add(btnBrowse);
-            grpAdd.Controls.Add(lblDescription);
+            grpAdd.Controls.Add(txtaddto);
+            grpAdd.Controls.Add(lbladdfrom);
             grpAdd.Controls.Add(lblStart);
             grpAdd.Controls.Add(dtpStart);
             grpAdd.Controls.Add(lblEnd);
             grpAdd.Controls.Add(dtpEnd);
-            grpAdd.Controls.Add(lblDuration);
-            grpAdd.Controls.Add(nudDuration);
-            grpAdd.Controls.Add(lblMax);
-            grpAdd.Controls.Add(nudMaxParticipants);
-            grpAdd.Controls.Add(lbldetination);
-            grpAdd.Controls.Add(lblName);
-            grpAdd.Controls.Add(txtName);
-            grpAdd.Controls.Add(lblCategory);
-            grpAdd.Controls.Add(cmbCategory);
-            grpAdd.Controls.Add(lblRating);
-            grpAdd.Controls.Add(txtRating);
-            grpAdd.Controls.Add(lblNotes);
-            grpAdd.Controls.Add(txtNotes);
+            grpAdd.Controls.Add(lblnumberofseats);
+            grpAdd.Controls.Add(nudnumofseats);
+            grpAdd.Controls.Add(lblform);
+            grpAdd.Controls.Add(lblprogramnumber);
+            grpAdd.Controls.Add(txtprogramName);
+            grpAdd.Controls.Add(lblto);
+            grpAdd.Controls.Add(lblprice);
+            grpAdd.Controls.Add(txtaddprice);
             grpAdd.Controls.Add(btnAdd);
             grpAdd.Controls.Add(btnClear);
             grpAdd.ForeColor = Color.FromArgb(8, 80, 65);
@@ -123,69 +103,25 @@
             grpAdd.TabStop = false;
             grpAdd.Text = "Program details";
             // 
-            // txtDescription
+            // txtaddto
             // 
-            txtDescription.Location = new Point(427, 306);
-            txtDescription.Margin = new Padding(3, 4, 3, 4);
-            txtDescription.Multiline = true;
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(338, 92);
-            txtDescription.TabIndex = 24;
+            txtaddto.Location = new Point(18, 146);
+            txtaddto.Margin = new Padding(3, 4, 3, 4);
+            txtaddto.MaxLength = 50;
+            txtaddto.Name = "txtaddto";
+            txtaddto.Size = new Size(338, 27);
+            txtaddto.TabIndex = 24;
+            txtaddto.KeyPress += txtaddto_KeyPress;
             // 
-            // lblDestination
+            // lbladdfrom
             // 
-            lblDestination.Location = new Point(424, 66);
-            lblDestination.Margin = new Padding(3, 4, 3, 4);
-            lblDestination.MaxLength = 60;
-            lblDestination.Name = "lblDestination";
-            lblDestination.Size = new Size(338, 27);
-            lblDestination.TabIndex = 23;
-            // 
-            // lblImage
-            // 
-            lblImage.AutoSize = true;
-            lblImage.ForeColor = Color.FromArgb(31, 42, 39);
-            lblImage.Location = new Point(424, 429);
-            lblImage.Name = "lblImage";
-            lblImage.Size = new Size(84, 20);
-            lblImage.TabIndex = 20;
-            lblImage.Text = "Tour image";
-            // 
-            // pbTour
-            // 
-            pbTour.BorderStyle = BorderStyle.FixedSingle;
-            pbTour.Location = new Point(424, 455);
-            pbTour.Margin = new Padding(3, 4, 3, 4);
-            pbTour.Name = "pbTour";
-            pbTour.Size = new Size(341, 87);
-            pbTour.SizeMode = PictureBoxSizeMode.Zoom;
-            pbTour.TabIndex = 21;
-            pbTour.TabStop = false;
-            // 
-            // btnBrowse
-            // 
-            btnBrowse.BackColor = Color.White;
-            btnBrowse.FlatAppearance.BorderColor = Color.FromArgb(159, 179, 172);
-            btnBrowse.FlatStyle = FlatStyle.Flat;
-            btnBrowse.ForeColor = Color.FromArgb(31, 42, 39);
-            btnBrowse.Location = new Point(640, 550);
-            btnBrowse.Margin = new Padding(3, 4, 3, 4);
-            btnBrowse.Name = "btnBrowse";
-            btnBrowse.Size = new Size(125, 38);
-            btnBrowse.TabIndex = 22;
-            btnBrowse.Text = "Browse image";
-            btnBrowse.UseVisualStyleBackColor = false;
-            btnBrowse.Click += btnBrowse_Click;
-            // 
-            // lblDescription
-            // 
-            lblDescription.AutoSize = true;
-            lblDescription.ForeColor = Color.FromArgb(31, 42, 39);
-            lblDescription.Location = new Point(421, 280);
-            lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(85, 20);
-            lblDescription.TabIndex = 15;
-            lblDescription.Text = "Description";
+            lbladdfrom.Location = new Point(424, 66);
+            lbladdfrom.Margin = new Padding(3, 4, 3, 4);
+            lbladdfrom.MaxLength = 60;
+            lbladdfrom.Name = "lbladdfrom";
+            lbladdfrom.Size = new Size(338, 27);
+            lbladdfrom.TabIndex = 23;
+            lbladdfrom.KeyPress += lbladdfrom_KeyPress;
             // 
             // lblStart
             // 
@@ -227,133 +163,84 @@
             dtpEnd.Size = new Size(165, 27);
             dtpEnd.TabIndex = 14;
             // 
-            // lblDuration
+            // lblnumberofseats
             // 
-            lblDuration.AutoSize = true;
-            lblDuration.ForeColor = Color.FromArgb(31, 42, 39);
-            lblDuration.Location = new Point(424, 120);
-            lblDuration.Name = "lblDuration";
-            lblDuration.Size = new Size(111, 20);
-            lblDuration.TabIndex = 7;
-            lblDuration.Text = "Duration (days)";
+            lblnumberofseats.AutoSize = true;
+            lblnumberofseats.ForeColor = Color.FromArgb(31, 42, 39);
+            lblnumberofseats.Location = new Point(424, 120);
+            lblnumberofseats.Name = "lblnumberofseats";
+            lblnumberofseats.Size = new Size(122, 20);
+            lblnumberofseats.TabIndex = 7;
+            lblnumberofseats.Text = "Number Of Seats";
             // 
-            // nudDuration
+            // nudnumofseats
             // 
-            nudDuration.Location = new Point(424, 146);
-            nudDuration.Margin = new Padding(3, 4, 3, 4);
-            nudDuration.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
-            nudDuration.Name = "nudDuration";
-            nudDuration.Size = new Size(90, 27);
-            nudDuration.TabIndex = 8;
+            nudnumofseats.Location = new Point(424, 146);
+            nudnumofseats.Margin = new Padding(3, 4, 3, 4);
+            nudnumofseats.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
+            nudnumofseats.Name = "nudnumofseats";
+            nudnumofseats.Size = new Size(90, 27);
+            nudnumofseats.TabIndex = 8;
             // 
-            // lblMax
+            // lblform
             // 
-            lblMax.AutoSize = true;
-            lblMax.ForeColor = Color.FromArgb(31, 42, 39);
-            lblMax.Location = new Point(580, 120);
-            lblMax.Name = "lblMax";
-            lblMax.Size = new Size(119, 20);
-            lblMax.TabIndex = 9;
-            lblMax.Text = "Max participants";
+            lblform.AutoSize = true;
+            lblform.ForeColor = Color.FromArgb(31, 42, 39);
+            lblform.Location = new Point(424, 40);
+            lblform.Name = "lblform";
+            lblform.Size = new Size(43, 20);
+            lblform.TabIndex = 6;
+            lblform.Text = "Form";
             // 
-            // nudMaxParticipants
+            // lblprogramnumber
             // 
-            nudMaxParticipants.Location = new Point(580, 146);
-            nudMaxParticipants.Margin = new Padding(3, 4, 3, 4);
-            nudMaxParticipants.Maximum = new decimal(new int[] { 500, 0, 0, 0 });
-            nudMaxParticipants.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudMaxParticipants.Name = "nudMaxParticipants";
-            nudMaxParticipants.Size = new Size(90, 27);
-            nudMaxParticipants.TabIndex = 10;
-            nudMaxParticipants.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            lblprogramnumber.AutoSize = true;
+            lblprogramnumber.ForeColor = Color.FromArgb(31, 42, 39);
+            lblprogramnumber.Location = new Point(18, 40);
+            lblprogramnumber.Name = "lblprogramnumber";
+            lblprogramnumber.Size = new Size(124, 20);
+            lblprogramnumber.TabIndex = 0;
+            lblprogramnumber.Text = "Program Number";
             // 
-            // lbldetination
+            // txtprogramName
             // 
-            lbldetination.AutoSize = true;
-            lbldetination.ForeColor = Color.FromArgb(31, 42, 39);
-            lbldetination.Location = new Point(424, 40);
-            lbldetination.Name = "lbldetination";
-            lbldetination.Size = new Size(85, 20);
-            lbldetination.TabIndex = 6;
-            lbldetination.Text = "Destination";
+            txtprogramName.Location = new Point(18, 66);
+            txtprogramName.Margin = new Padding(3, 4, 3, 4);
+            txtprogramName.MaxLength = 60;
+            txtprogramName.Name = "txtprogramName";
+            txtprogramName.Size = new Size(338, 27);
+            txtprogramName.TabIndex = 0;
+            txtprogramName.KeyPress += txtprogramName_KeyPress;
             // 
-            // lblName
+            // lblto
             // 
-            lblName.AutoSize = true;
-            lblName.ForeColor = Color.FromArgb(31, 42, 39);
-            lblName.Location = new Point(18, 40);
-            lblName.Name = "lblName";
-            lblName.Size = new Size(107, 20);
-            lblName.TabIndex = 0;
-            lblName.Text = "Program name";
+            lblto.AutoSize = true;
+            lblto.ForeColor = Color.FromArgb(31, 42, 39);
+            lblto.Location = new Point(18, 120);
+            lblto.Name = "lblto";
+            lblto.Size = new Size(25, 20);
+            lblto.TabIndex = 1;
+            lblto.Text = "To";
             // 
-            // txtName
+            // lblprice
             // 
-            txtName.Location = new Point(18, 66);
-            txtName.Margin = new Padding(3, 4, 3, 4);
-            txtName.MaxLength = 60;
-            txtName.Name = "txtName";
-            txtName.Size = new Size(338, 27);
-            txtName.TabIndex = 0;
+            lblprice.AutoSize = true;
+            lblprice.ForeColor = Color.FromArgb(31, 42, 39);
+            lblprice.Location = new Point(18, 200);
+            lblprice.Name = "lblprice";
+            lblprice.Size = new Size(41, 20);
+            lblprice.TabIndex = 2;
+            lblprice.Text = "Price";
             // 
-            // lblCategory
+            // txtaddprice
             // 
-            lblCategory.AutoSize = true;
-            lblCategory.ForeColor = Color.FromArgb(31, 42, 39);
-            lblCategory.Location = new Point(18, 120);
-            lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(69, 20);
-            lblCategory.TabIndex = 1;
-            lblCategory.Text = "Category";
-            // 
-            // cmbCategory
-            // 
-            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbCategory.ItemHeight = 20;
-            cmbCategory.Items.AddRange(new object[] { "Adventure", "Historical", "Relaxation", "Family-friendly" });
-            cmbCategory.Location = new Point(18, 146);
-            cmbCategory.Margin = new Padding(3, 4, 3, 4);
-            cmbCategory.Name = "cmbCategory";
-            cmbCategory.Size = new Size(338, 28);
-            cmbCategory.TabIndex = 1;
-            // 
-            // lblRating
-            // 
-            lblRating.AutoSize = true;
-            lblRating.ForeColor = Color.FromArgb(31, 42, 39);
-            lblRating.Location = new Point(18, 200);
-            lblRating.Name = "lblRating";
-            lblRating.Size = new Size(96, 20);
-            lblRating.TabIndex = 2;
-            lblRating.Text = "Rating (1-10)";
-            // 
-            // txtRating
-            // 
-            txtRating.Location = new Point(18, 226);
-            txtRating.Margin = new Padding(3, 4, 3, 4);
-            txtRating.MaxLength = 2;
-            txtRating.Name = "txtRating";
-            txtRating.Size = new Size(338, 27);
-            txtRating.TabIndex = 2;
-            // 
-            // lblNotes
-            // 
-            lblNotes.AutoSize = true;
-            lblNotes.ForeColor = Color.FromArgb(31, 42, 39);
-            lblNotes.Location = new Point(18, 280);
-            lblNotes.Name = "lblNotes";
-            lblNotes.Size = new Size(48, 20);
-            lblNotes.TabIndex = 3;
-            lblNotes.Text = "Notes";
-            // 
-            // txtNotes
-            // 
-            txtNotes.Location = new Point(18, 306);
-            txtNotes.Margin = new Padding(3, 4, 3, 4);
-            txtNotes.Multiline = true;
-            txtNotes.Name = "txtNotes";
-            txtNotes.Size = new Size(338, 92);
-            txtNotes.TabIndex = 3;
+            txtaddprice.Location = new Point(18, 226);
+            txtaddprice.Margin = new Padding(3, 4, 3, 4);
+            txtaddprice.MaxLength = 50;
+            txtaddprice.Name = "txtaddprice";
+            txtaddprice.Size = new Size(338, 27);
+            txtaddprice.TabIndex = 2;
+            txtaddprice.KeyPress += txtaddprice_KeyPress;
             // 
             // btnAdd
             // 
@@ -403,9 +290,7 @@
             pnlHeader.PerformLayout();
             grpAdd.ResumeLayout(false);
             grpAdd.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pbTour).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudDuration).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudMaxParticipants).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudnumofseats).EndInit();
             ResumeLayout(false);
 
         }
@@ -414,30 +299,21 @@
         private Panel pnlHeader;
         private Label lblTitle;
         private GroupBox grpAdd;
-        private TextBox txtName;
-        private Label lblCategory;
-        private ComboBox cmbCategory;
-        private Label lblRating;
-        private TextBox txtRating;
-        private Label lblNotes;
-        private TextBox txtNotes;
+        private TextBox txtprogramName;
+        private Label lblto;
+        private Label lblprice;
+        private TextBox txtaddprice;
         private Button btnAdd;
         private Button btnClear;
-        private Label lbldetination;
-        private Label lblName;
-        private Label lblDuration;
-        private NumericUpDown nudDuration;
-        private Label lblMax;
-        private NumericUpDown nudMaxParticipants;
+        private Label lblform;
+        private Label lblprogramnumber;
+        private Label lblnumberofseats;
+        private NumericUpDown nudnumofseats;
         private Label lblStart;
         private DateTimePicker dtpStart;
         private Label lblEnd;
         private DateTimePicker dtpEnd;
-        private Label lblDescription;
-        private Label lblImage;
-        private PictureBox pbTour;
-        private Button btnBrowse;
-        private TextBox lblDestination;
-        private TextBox txtDescription;
+        private TextBox lbladdfrom;
+        private TextBox txtaddto;
     }
 }
