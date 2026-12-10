@@ -49,8 +49,8 @@ namespace Tour_Booking
                 age = a;
             }
 
-            string sql = @"INSERT INTO Users (FirstName, LastName, Username, Email, PasswordHash, Phone, Age)
-                         VALUES (@First, @Last, @Email, @Email, @Hash, @Phone, @Age)";
+            string sql = @"INSERT INTO Users (FirstName, LastName, Username, Email, Password, Phone, Age)
+                         VALUES (@First, @Last, @Email, @Email, @Password, @Phone, @Age)";
 
             try
             {
@@ -59,7 +59,7 @@ namespace Tour_Booking
                 cmd.Parameters.Add("@First", SqlDbType.NVarChar, 50).Value = txtfristname.Text.Trim();
                 cmd.Parameters.Add("@Last", SqlDbType.NVarChar, 50).Value = txtlastname.Text.Trim();
                 cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = txtemale.Text.Trim();
-                cmd.Parameters.Add("@Hash", SqlDbType.NVarChar, 256).Value = txtpassword.Text.Trim();
+                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 256).Value = txtsignuppassword.Text.Trim();
                 cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 20).Value =
                     string.IsNullOrWhiteSpace(txtphonenumber.Text) ? DBNull.Value : (object)txtphonenumber.Text.Trim();
                 cmd.Parameters.Add("@Age", SqlDbType.Int).Value = (object?)age ?? DBNull.Value;
@@ -110,7 +110,7 @@ namespace Tour_Booking
             mainform m = new mainform();
             m.Show();
             this.Hide();
-            string sql = "SELECT UserID, Role FROM Users WHERE Username = @U AND PasswordHash = @H";
+            string sql = "SELECT UserID, Role FROM Users WHERE Username = @U AND Password = @H";
 
             try
             {

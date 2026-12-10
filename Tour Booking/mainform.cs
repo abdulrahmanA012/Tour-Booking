@@ -20,6 +20,26 @@ namespace Tour_Booking
         public mainform()
         {
             InitializeComponent();
+            Load += (sender, e) => WeatherCard.AddTo(pnlphotomainform); // weather API card
+            Load += (sender, e) =>
+            {
+                AddMenuButton("Tour Report", 1, () => new ReportForm().Show());
+                AddMenuButton("Contact Office", 2, () => new ClientForm().Show());
+            };
+        }
+
+        private void AddMenuButton(string text, int row, Action open)
+        {
+            var button = new Button
+            {
+                Text = text,
+                Size = btntripmanagement.Size,
+                Left = btntripmanagement.Left,
+                Top = btntripmanagement.Top + row * (btntripmanagement.Height + 8),
+                UseVisualStyleBackColor = true
+            };
+            button.Click += (s, e) => open();
+            pnlmainform.Controls.Add(button);
         }
 
         private void mainform_FormClosed(object sender, FormClosedEventArgs e)

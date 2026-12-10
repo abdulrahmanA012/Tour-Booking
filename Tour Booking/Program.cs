@@ -15,16 +15,16 @@ namespace Tour_Booking
             ApplicationConfiguration.Initialize();
 
             #region test connection
-            try
-            {
-                using SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
-                con.Open();
-                MessageBox.Show("Connection successful.");
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            //try
+            //{
+            //    using SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+            //    con.Open();
+            //    MessageBox.Show("Connection successful.");
+            //}
+            //catch (SqlException ex)
+            //{
+            //    MessageBox.Show(ex.Message);
+            //}
             #endregion
 
             Application.Run(new loginform());
