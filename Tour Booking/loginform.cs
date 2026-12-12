@@ -12,6 +12,28 @@ namespace Tour_Booking
         public loginform()
         {
             InitializeComponent();
+
+            Button btnsignup = new Button();
+            btnsignup.Name = "btnsignup";
+            btnsignup.Text = "Sign Up";
+            btnsignup.Size = new Size(113, 44);
+            btnsignup.Location = new Point(107, 337);
+            btnsignup.BackColor = Color.Blue;
+            btnsignup.Click += btnsignup_Click;
+            btnsignup.UseVisualStyleBackColor = false;
+            btnsignup.TabIndex = 6;
+            grbsignup.Controls.Add(btnsignup);
+
+            Button btnsignin = new Button();
+            btnsignin.Name = "btnsignin";
+            btnsignin.Text = "Sign In";
+            btnsignin.Size = new Size(113, 44);
+            btnsignin.Location = new Point(107, 337);
+            btnsignin.BackColor = Color.Blue;
+            btnsignin.Click += btnsignin_Click;
+            btnsignin.UseVisualStyleBackColor = false;
+            btnsignin.TabIndex = 6;
+            grbsignin.Controls.Add(btnsignin);
         }
 
 

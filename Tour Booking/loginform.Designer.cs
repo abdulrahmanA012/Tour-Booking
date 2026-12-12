@@ -46,13 +46,11 @@
             txtlastname = new TextBox();
             txtemale = new TextBox();
             txtfristname = new TextBox();
-            btnsignup = new Button();
             grbsignin = new GroupBox();
             lblusername = new Label();
             txtusername = new TextBox();
             txtpassword = new TextBox();
             lblpassword = new Label();
-            btnsignin = new Button();
             pnlloginform.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pcblogoarrow).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pcblogoalock).BeginInit();
@@ -141,7 +139,6 @@
             grbsignup.Controls.Add(txtlastname);
             grbsignup.Controls.Add(txtemale);
             grbsignup.Controls.Add(txtfristname);
-            grbsignup.Controls.Add(btnsignup);
             grbsignup.Location = new Point(559, 0);
             grbsignup.Name = "grbsignup";
             grbsignup.Size = new Size(326, 489);
@@ -229,17 +226,6 @@
             txtfristname.Size = new Size(125, 27);
             txtfristname.TabIndex = 7;
             // 
-            // btnsignup
-            // 
-            btnsignup.BackColor = Color.DodgerBlue;
-            btnsignup.Location = new Point(107, 337);
-            btnsignup.Name = "btnsignup";
-            btnsignup.Size = new Size(113, 44);
-            btnsignup.TabIndex = 6;
-            btnsignup.Text = "Sign up";
-            btnsignup.UseVisualStyleBackColor = false;
-            btnsignup.Click += btnsignup_Click;
-            // 
             // grbsignin
             // 
             grbsignin.BackColor = Color.Gray;
@@ -249,7 +235,6 @@
             grbsignin.Controls.Add(txtusername);
             grbsignin.Controls.Add(txtpassword);
             grbsignin.Controls.Add(lblpassword);
-            grbsignin.Controls.Add(btnsignin);
             grbsignin.Location = new Point(200, 0);
             grbsignin.Name = "grbsignin";
             grbsignin.Size = new Size(353, 489);
@@ -295,17 +280,6 @@
             lblpassword.TabIndex = 15;
             lblpassword.Text = "Password";
             // 
-            // btnsignin
-            // 
-            btnsignin.BackColor = Color.DodgerBlue;
-            btnsignin.Location = new Point(107, 337);
-            btnsignin.Name = "btnsignin";
-            btnsignin.Size = new Size(113, 44);
-            btnsignin.TabIndex = 6;
-            btnsignin.Text = "Sign in";
-            btnsignin.UseVisualStyleBackColor = false;
-            btnsignin.Click += btnsignin_Click;
-            // 
             // loginform
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -345,7 +319,6 @@
         private TextBox txtlastname;
         private TextBox txtemale;
         private TextBox txtfristname;
-        private Button btnsignup;
         private TextBox txtsignuppassword;
         private Label lblsigninpassword;
         private GroupBox grbsignin;
@@ -353,6 +326,5 @@
         private TextBox txtusername;
         private TextBox txtpassword;
         private Label lblpassword;
-        private Button btnsignin;
     }
 }
