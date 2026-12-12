@@ -132,7 +132,7 @@ namespace Tour_Booking
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Database error:\n" + ex.Message);
+                //MessageBox.Show("Database error:\n" + ex.Message);
                 return;
             }
 
