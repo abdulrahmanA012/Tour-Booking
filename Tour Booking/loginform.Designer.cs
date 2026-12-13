@@ -185,9 +185,9 @@
             lblemale.AutoSize = true;
             lblemale.Location = new Point(35, 152);
             lblemale.Name = "lblemale";
-            lblemale.Size = new Size(50, 20);
+            lblemale.Size = new Size(46, 20);
             lblemale.TabIndex = 12;
-            lblemale.Text = "Emale";
+            lblemale.Text = "Email";
             // 
             // txtage
             // 
@@ -248,9 +248,9 @@
             lblusername.BackColor = Color.Gray;
             lblusername.Location = new Point(24, 170);
             lblusername.Name = "lblusername";
-            lblusername.Size = new Size(78, 20);
+            lblusername.Size = new Size(46, 20);
             lblusername.TabIndex = 18;
-            lblusername.Text = "UserName";
+            lblusername.Text = "Email";
             // 
             // txtusername
             // 

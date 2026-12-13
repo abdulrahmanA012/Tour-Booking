@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace Tour_Booking
@@ -129,36 +129,32 @@ namespace Tour_Booking
                 txtpassword.Focus();
                 return;
             }
-            mainform m = new mainform();
-            m.Show();
-            this.Hide();
-            string sql = "SELECT UserID, Role FROM Users WHERE Username = @U AND Password = @H";
-
+            string sql = "SELECT UserID FROM Users WHERE (Username = @U OR Email = @U) AND Password = @P";
             try
             {
                 using SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
                 using SqlCommand cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add("@U", SqlDbType.NVarChar, 50).Value = txtusername.Text.Trim();
-                cmd.Parameters.Add("@H", SqlDbType.NVarChar, 256).Value =txtpassword.Text.Trim();  
-
-
+                cmd.Parameters.Add("@U", SqlDbType.NVarChar, 100).Value = txtusername.Text.Trim();
+                cmd.Parameters.Add("@P", SqlDbType.NVarChar, 256).Value = txtpassword.Text.Trim();
                 con.Open();
-                using SqlDataReader reader = cmd.ExecuteReader();
-                if (!reader.Read())
+                object? id = cmd.ExecuteScalar();
+                if (id == null)
                 {
                     MessageBox.Show("Wrong username or password.");
+                    txtpassword.Clear();
+                    txtpassword.Focus();
                     return;
                 }
-                Session.CurrentUserID = reader.GetInt32(0);
-                Session.CurrentRole = reader.GetString(1);
+                Session.CurrentUserID = (int)id;
             }
             catch (SqlException ex)
             {
-                //MessageBox.Show("Database error:\n" + ex.Message);
+                MessageBox.Show("Database error:\n" + ex.Message);
                 return;
             }
 
-           
+            new mainform().Show();
+            this.Hide();
         }
 
         private void txtusername_TextChanged(object sender, EventArgs e)
